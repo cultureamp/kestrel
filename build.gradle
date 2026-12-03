@@ -143,6 +143,12 @@ test {
     finalizedBy jacocoTestReport
 }
 
+// Pinned because CI runs the Gradle in the unpinned gradle:jdk17 image (bin/docker_gradle), not
+// the wrapper, and the JaCoCo default follows the Gradle version.
+jacoco {
+    toolVersion = "0.8.13"
+}
+
 jacocoTestReport {
     dependsOn test
     reports {
