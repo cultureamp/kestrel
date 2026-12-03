@@ -46,6 +46,9 @@ export SONATYPE_PASSWORD=<password>
 bin/ci_build
 ```
 
+`check` (and so `build` and `bin/ci_build`) fails if JaCoCo line coverage drops below 65%, the
+Medium-tier floor. The report is at `build/reports/jacoco/test/html/index.html`.
+
 ## Core Architecture
 
 ### Event Sourcing + CQRS Pattern
