@@ -1,0 +1,24 @@
+# Secret scanning on commit/push: detect-private-key, check-added-large-files and TruffleHog.
+# Install pre-commit and trufflehog, then the git hooks; see CONTRIBUTING.md.
+# Bypass in an emergency with `git commit --no-verify`.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=200]
+  - repo: local
+    hooks:
+      - id: trufflehog
+        name: TruffleHog
+        description: Detect secrets in your data.
+        # `filesystem` scans actual file content (pre-commit passes the changed paths as args).
+        # `--no-update` stops the self-updater racing to replace the binary across pre-commit's
+        # parallel runs (and touching a package-managed install).
+        entry: trufflehog filesystem --results=verified,unknown --fail --no-update
+        language: system
+        # Not secrets: password-less localhost JDBC URLs, which TruffleHog reports as "unknown"
+        # because it can't verify them.
+        exclude: ^src/(test/kotlin/com/cultureamp/eventsourcing/PgTestConfig|main/kotlin/com/cultureamp/script/DemonstrateEventSequenceIdGaps)\.kt$
+        stages: ["pre-commit", "pre-push"]

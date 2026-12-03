@@ -11,6 +11,18 @@ To compile and run tests
 
 Make sure to increase the `base_version` number in `gradle.properties`
 
+### Secret scanning
+
+`.pre-commit-config.yaml` runs `detect-private-key`, `check-added-large-files` and TruffleHog on commit and push.
+Install the tools and the git hooks once per clone:
+
+```bash
+brew install pre-commit trufflehog
+pre-commit install --hook-type pre-commit --hook-type pre-push
+```
+
+Run every hook across the repo with `pre-commit run --all-files`. Bypass in an emergency with `git commit --no-verify`.
+
 ### Publishing to maven local
 
 If you need to test your version with another project in your development environment, you can publish it to maven local
