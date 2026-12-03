@@ -15,6 +15,7 @@ plugins {
     id 'org.jetbrains.kotlin.jvm' version '2.2.21'
     id 'maven-publish'
     id 'signing'
+    id 'jacoco'
     id "org.owasp.dependencycheck" version "12.1.8"
     id "io.github.gradle-nexus.publish-plugin" version "2.0.0"
 }
@@ -138,7 +139,38 @@ test {
     testLogging {
         events "PASSED", "FAILED", "SKIPPED", "STANDARD_OUT", "STANDARD_ERROR"
     }
+
+    finalizedBy jacocoTestReport
 }
+
+// Pinned because CI runs the Gradle in the unpinned gradle:jdk17 image (bin/docker_gradle), not
+// the wrapper, and the JaCoCo default follows the Gradle version.
+jacoco {
+    toolVersion = "0.8.13"
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+    }
+}
+
+// Medium-tier coverage floor from the Backend Testing standard (Security Floor SF-09).
+// bin/ci_build runs `build`, which runs `check`, so CI fails below this.
+jacocoTestCoverageVerification {
+    dependsOn test
+    violationRules {
+        rule {
+            limit {
+                counter = 'LINE'
+                minimum = 0.65
+            }
+        }
+    }
+}
+
+check.dependsOn jacocoTestCoverageVerification
 
 
 compileKotlin {
