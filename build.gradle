@@ -187,21 +187,21 @@ dependencies {
     api "tools.jackson.module:jackson-module-kotlin:$jackson_version" // ObjectMapper is in the public API
     implementation "tools.jackson.datatype:jackson-datatype-joda:$jackson_version"
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
-    testImplementation "io.kotest:kotest-runner-junit5-jvm:4.6.2" // for kotest framework
-    testImplementation "io.kotest:kotest-assertions-core-jvm:4.6.2" // for kotest core jvm assertions
-    testImplementation "com.h2database:h2:2.3.232" // Exposed 1.x requires H2 2.x
-    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.5.2"
-    api "joda-time:joda-time:2.10.10" // DateTime is in the public API (Event.createdAt)
+    testImplementation "io.kotest:kotest-runner-junit5-jvm:6.2.7" // for kotest framework
+    testImplementation "io.kotest:kotest-assertions-core-jvm:6.2.7" // for kotest core jvm assertions
+    testImplementation "com.h2database:h2:2.5.252" // Exposed 1.x requires H2 2.x
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0"
+    api "joda-time:joda-time:2.15.1" // DateTime is in the public API (Event.createdAt)
     implementation "org.jetbrains.kotlin:kotlin-reflect:$kotlin_version"
     api "org.jetbrains.exposed:exposed-core:$exposed_version" // Table/Column/ResultRow are in the public API
     api "org.jetbrains.exposed:exposed-jdbc:$exposed_version" // Database/JdbcTransaction are in the public API
     implementation "org.jetbrains.exposed:exposed-jodatime:$exposed_version" // event-sourcing side, which is joda
     implementation "org.jetbrains.exposed:exposed-java-time:$exposed_version" // entity-processor side, which is java.time
     implementation "org.jetbrains.exposed:exposed-json:$exposed_version"
-    implementation "io.github.microutils:kotlin-logging:2.0.11"
-    implementation "org.postgresql:postgresql:42.7.3" // needed for driver in DemonstrateEventSequenceIdGaps.kt
-    testImplementation 'org.testcontainers:postgresql:1.19.4'
-    testRuntimeOnly("org.slf4j:slf4j-simple:2.0.9") // so the tests print out logs
+    implementation "org.slf4j:slf4j-api:2.0.20" // PGSessionAdvisoryBookmarkLock logs through slf4j directly
+    implementation "org.postgresql:postgresql:42.7.15" // needed for driver in DemonstrateEventSequenceIdGaps.kt
+    testImplementation 'org.testcontainers:testcontainers-postgresql:2.0.5'
+    testRuntimeOnly("org.slf4j:slf4j-simple:2.0.20") // so the tests print out logs
 }
 
 nexusPublishing {

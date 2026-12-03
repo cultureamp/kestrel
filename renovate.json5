@@ -1,0 +1,4 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["github>cultureamp/renovate-presets:all.json5#v1.29"],
+}
