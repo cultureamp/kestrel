@@ -182,7 +182,9 @@ Nothing in Kestrel's API changes, so this is source and binary compatible. These
 applications:
 
 - `joda-time` 2.10.10 → 2.15.1. It is `api` scope, so consumers compile against it.
-- `kotlinx-coroutines-core` 1.5.2 → 1.11.0 and `postgresql` 42.7.3 → 42.7.15, on the runtime classpath.
+- `kotlinx-coroutines-core` 1.5.2 → 1.11.0, `postgresql` 42.7.3 → 42.7.15 and `slf4j-api` 2.0.9 → 2.0.20, on the
+  runtime classpath. `slf4j-api` is now declared directly, since Kestrel logs through it; it previously arrived only
+  through Exposed.
 - `io.github.microutils:kotlin-logging` 2.0.11 is no longer a dependency. Kestrel never used it, and it was only
   ever on consumers' runtime classpath, so code that imports `mu.KotlinLogging` would already have had to declare
   it.

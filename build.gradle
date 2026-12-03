@@ -166,6 +166,7 @@ dependencies {
     implementation "org.jetbrains.exposed:exposed-jodatime:$exposed_version" // event-sourcing side, which is joda
     implementation "org.jetbrains.exposed:exposed-java-time:$exposed_version" // entity-processor side, which is java.time
     implementation "org.jetbrains.exposed:exposed-json:$exposed_version"
+    implementation "org.slf4j:slf4j-api:2.0.20" // PGSessionAdvisoryBookmarkLock logs through slf4j directly
     implementation "org.postgresql:postgresql:42.7.15" // needed for driver in DemonstrateEventSequenceIdGaps.kt
     testImplementation 'org.testcontainers:testcontainers-postgresql:2.0.5'
     testRuntimeOnly("org.slf4j:slf4j-simple:2.0.20") // so the tests print out logs
