@@ -106,7 +106,7 @@ events (
 - **Jackson 3.1.0** - JSON serialization with snake_case naming
 - **Joda-Time** - Date/time handling on the event-sourcing side; the entity-processor side uses
   `java.time.LocalDateTime`, naive and holding UTC
-- **Kotest 4.6.2** - Testing framework with assertions
+- **Kotest 6.2.7** - Testing framework with assertions
 - **Testcontainers** - PostgreSQL integration testing
 
 Versions live in `gradle.properties` (`kotlin_version`, `exposed_version`, `jackson_version`);
@@ -116,13 +116,13 @@ the rest are declared inline in `build.gradle`.
 ```kotlin
 // Database
 exposed-core, exposed-jdbc, exposed-jodatime, exposed-java-time, exposed-json  // 1.3.1
-postgresql:42.7.3
+postgresql:42.7.15
 
 // Serialization
 jackson-module-kotlin, jackson-datatype-joda  // 3.1.0
 
 // Testing
-kotest-runner-junit5-jvm:4.6.2, testcontainers:postgresql:1.19.4, h2:2.3.232
+kotest-runner-junit5-jvm:6.2.7, testcontainers-postgresql:2.0.5, h2:2.5.252
 ```
 
 Two version constraints are coupled and not freely changeable:

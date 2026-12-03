@@ -175,3 +175,21 @@ stamp rather than one row. Any write that bypasses the trigger can put one there
 floor either. Where a republish is idempotent, wiring that report to an alert and recovering with a bookmark
 rewind is the cheaper trade. The floor is still documented, with its cost measured and its failure mode
 stated, for callers who would rather have the pause.
+
+## Dependency updates
+
+Nothing in Kestrel's API changes, so this is source and binary compatible. These versions now reach consuming
+applications:
+
+- `joda-time` 2.10.10 → 2.15.1. It is `api` scope, so consumers compile against it.
+- `kotlinx-coroutines-core` 1.5.2 → 1.11.0 and `postgresql` 42.7.3 → 42.7.15, on the runtime classpath.
+- `io.github.microutils:kotlin-logging` 2.0.11 is no longer a dependency. Kestrel never used it, and it was only
+  ever on consumers' runtime classpath, so code that imports `mu.KotlinLogging` would already have had to declare
+  it.
+
+Test-only dependencies were also updated, which consumers never see: Kotest 4.6.2 → 6.2.7, Testcontainers
+1.19.4 → 2.0.5 (now the `testcontainers-postgresql` artifact), H2 2.3.232 → 2.5.252 and `slf4j-simple`
+2.0.9 → 2.0.20.
+
+Renovate now raises dependency updates, configured by `renovate.json5` from the shared
+`cultureamp/renovate-presets` preset.
