@@ -16,7 +16,7 @@ plugins {
     id 'maven-publish'
     id 'signing'
     id 'jacoco'
-    id "org.owasp.dependencycheck" version "12.1.8"
+    id "org.owasp.dependencycheck" version "13.0.0"
     id "io.github.gradle-nexus.publish-plugin" version "2.0.0"
 }
 
