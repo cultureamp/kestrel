@@ -12,11 +12,11 @@ buildscript {
 
 plugins {
     id 'java-library'
-    id 'org.jetbrains.kotlin.jvm' version '2.2.21'
+    id 'org.jetbrains.kotlin.jvm' version '2.5.0'
     id 'maven-publish'
     id 'signing'
     id 'jacoco'
-    id "org.owasp.dependencycheck" version "12.1.8"
+    id "org.owasp.dependencycheck" version "12.2.2"
     id "io.github.gradle-nexus.publish-plugin" version "2.0.0"
 }
 
@@ -146,7 +146,7 @@ test {
 // Pinned because CI runs the Gradle in the unpinned gradle:jdk17 image (bin/docker_gradle), not
 // the wrapper, and the JaCoCo default follows the Gradle version.
 jacoco {
-    toolVersion = "0.8.13"
+    toolVersion = "0.8.16"
 }
 
 jacocoTestReport {
