@@ -39,12 +39,16 @@ export SONATYPE_PASSWORD=<password>
 
 ### Security and CI
 ```bash
-# OWASP dependency vulnerability scan
+# OWASP dependency vulnerability scan (local only; needs an NVD API key in practice)
 ./gradlew dependencyCheckAnalyze
 
 # CI build script
 bin/ci_build
 ```
+
+CI does not run `dependencyCheckAnalyze`: without an NVD API key the NVD download fails and the
+check cannot open its database. Vulnerability scanning is left to Culture Amp's org-level tooling,
+and Renovate raises the fixes.
 
 `check` (and so `build` and `bin/ci_build`) fails if JaCoCo line coverage drops below 65%, the
 Medium-tier floor. The report is at `build/reports/jacoco/test/html/index.html`.
