@@ -161,7 +161,7 @@ and calling `read()` inside a transaction of the caller's own, which Exposed wou
 rows could be read from a snapshot older than the boundary, throws `SafeBoundaryException`. Call
 `processOneBatch()` outside any transaction, as the README example always did.
 
-# Unreleased
+# 0.34.0
 
 ## Breaking changes
 
