@@ -39,12 +39,16 @@ export SONATYPE_PASSWORD=<password>
 
 ### Security and CI
 ```bash
-# OWASP dependency vulnerability scan
+# OWASP dependency vulnerability scan (local only; needs an NVD API key in practice)
 ./gradlew dependencyCheckAnalyze
 
 # CI build script
 bin/ci_build
 ```
+
+CI does not run `dependencyCheckAnalyze`: without an NVD API key the NVD download fails and the
+check cannot open its database. Vulnerability scanning is left to Culture Amp's org-level tooling,
+and Renovate raises the fixes.
 
 `check` (and so `build` and `bin/ci_build`) fails if JaCoCo line coverage drops below 65%, the
 Medium-tier floor. The report is at `build/reports/jacoco/test/html/index.html`.
@@ -103,10 +107,10 @@ events (
 ## Technology Stack
 
 ### Core Technologies
-- **Kotlin 2.2.21** with Java 17 target
+- **Kotlin 2.5.0** with Java 21 target
 - **PostgreSQL** (production) / **H2 2.x** (testing) for event storage
-- **Jetbrains Exposed 1.3.1** - Kotlin SQL DSL for database access
-- **Jackson 3.1.0** - JSON serialization with snake_case naming
+- **Jetbrains Exposed 1.6.1** - Kotlin SQL DSL for database access
+- **Jackson 3.3.0** - JSON serialization with snake_case naming
 - **Joda-Time** - Date/time handling on the event-sourcing side; the entity-processor side uses
   `java.time.LocalDateTime`, naive and holding UTC
 - **Kotest 6.2.7** - Testing framework with assertions
@@ -118,21 +122,23 @@ the rest are declared inline in `build.gradle`.
 ### Important Dependencies
 ```kotlin
 // Database
-exposed-core, exposed-jdbc, exposed-jodatime, exposed-java-time, exposed-json  // 1.3.1
+exposed-core, exposed-jdbc, exposed-jodatime, exposed-java-time, exposed-json  // 1.6.1
 postgresql:42.7.15
 
 // Serialization
-jackson-module-kotlin, jackson-datatype-joda  // 3.1.0
+jackson-module-kotlin, jackson-datatype-joda  // 3.3.0
 
 // Testing
 kotest-runner-junit5-jvm:6.2.7, testcontainers-postgresql:2.0.5, h2:2.5.252
 ```
 
 Two version constraints are coupled and not freely changeable:
-- Exposed 1.3.1 is published with Kotlin 2.3 metadata. Kotlin 2.1 cannot read it; 2.2 can,
-  because the compiler reads metadata up to one minor version ahead. 2.2.21 is the lowest
-  version that builds, chosen so Kestrel imposes no floor beyond the Kotlin 2.2 that Exposed
-  1.3.1 already requires of consumers.
+- A Kotlin compiler reads metadata up to one minor version ahead of itself, and any older
+  version. So Exposed, built with Kotlin 2.3, never caps Kestrel's Kotlin version; it only
+  requires consumers to be on 2.2 or later. Kestrel's own Kotlin version sets the stricter
+  floor: built with 2.5, it requires consumers to be on Kotlin 2.4 or later. Bumping
+  `kotlin_version` a minor version raises that floor for every consumer, so it is a breaking
+  change to record in `CHANGELOG.md`.
 - Exposed 1.x rejects H2 1.4 at runtime with `Unsupported H2 version`, so tests need H2 2.x.
 
 ### Jackson and Exposed package notes

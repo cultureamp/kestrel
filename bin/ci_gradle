@@ -5,6 +5,7 @@ set -u
 
 BUILDKITE_AGENT="${BUILDKITE_AGENT:-buildkite-agent}"
 
+# The first task names the step's allow-<task> meta-data key; every argument goes to Gradle.
 export TARGET="$1"
 allow_step=$("$BUILDKITE_AGENT" meta-data get "allow-$TARGET" --default "yes")
 
@@ -17,7 +18,7 @@ if [ "$allow_step" == "yes" ]; then
   fi;
 
   export VERSION_SUFFIX
-  bin/docker_gradle $TARGET
+  bin/docker_gradle "$@"
 else
   echo "Skipping $TARGET"
 fi
