@@ -163,6 +163,17 @@ rows could be read from a snapshot older than the boundary, throws `SafeBoundary
 
 # Unreleased
 
+## Breaking changes
+
+Kestrel now targets Java 21, up from Java 17, so consuming applications must run on Java 21 or later.
+
+Kestrel is now built with Kotlin `2.5.0`, up from `2.2.21`. A Kotlin compiler reads metadata only up to one
+minor version ahead of itself, so consuming applications must compile with Kotlin `2.4` or later, up from
+`2.2`.
+
+Exposed is now `1.6.1`, up from `1.3.1`, and Jackson is now `3.3.0`, up from `3.1.0`. Both are minor releases
+within the same major version, and Kestrel's own code needed no changes for them.
+
 ## The recommended trigger no longer floors at the table's maximum
 
 Documentation only; no code changed. The `max(updated_at) + 1 microsecond` term that 0.33.0 added to the

@@ -6,7 +6,7 @@ set -u
 #   VERSION_SUFFIX
 BASE="$(pwd)"
 
-GRADLE_IMAGE="gradle:jdk17"
+GRADLE_IMAGE="gradle:jdk21"
 
 VERSION_SUFFIX="${VERSION_SUFFIX:-}"
 

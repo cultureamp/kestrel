@@ -28,8 +28,8 @@ base {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    sourceCompatibility = JavaVersion.toVersion(project.targetJvmVersion)
+    targetCompatibility = JavaVersion.toVersion(project.targetJvmVersion)
 }
 
 sourceSets {
@@ -143,7 +143,7 @@ test {
     finalizedBy jacocoTestReport
 }
 
-// Pinned because CI runs the Gradle in the unpinned gradle:jdk17 image (bin/docker_gradle), not
+// Pinned because CI runs the Gradle in the unpinned gradle:jdk21 image (bin/docker_gradle), not
 // the wrapper, and the JaCoCo default follows the Gradle version.
 jacoco {
     toolVersion = "0.8.16"
@@ -173,14 +173,10 @@ jacocoTestCoverageVerification {
 check.dependsOn jacocoTestCoverageVerification
 
 
-compileKotlin {
-    kotlinOptions {
-        jvmTarget = project.targetJvmVersion
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(project.targetJvmVersion)
     }
-}
-
-compileTestKotlin {
-    kotlinOptions.jvmTarget = project.targetJvmVersion
 }
 
 dependencies {
