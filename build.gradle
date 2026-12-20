@@ -187,7 +187,7 @@ dependencies {
     testImplementation "io.kotest:kotest-assertions-core-jvm:6.2.7" // for kotest core jvm assertions
     testImplementation "com.h2database:h2:2.5.252" // Exposed 1.x requires H2 2.x
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0"
-    api "joda-time:joda-time:2.15.1" // DateTime is in the public API (Event.createdAt)
+    api "joda-time:joda-time:2.15.2" // DateTime is in the public API (Event.createdAt)
     implementation "org.jetbrains.kotlin:kotlin-reflect:$kotlin_version"
     api "org.jetbrains.exposed:exposed-core:$exposed_version" // Table/Column/ResultRow are in the public API
     api "org.jetbrains.exposed:exposed-jdbc:$exposed_version" // Database/JdbcTransaction are in the public API
